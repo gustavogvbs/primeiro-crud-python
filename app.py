@@ -15,7 +15,7 @@ def create_task():
   task_id_control += 1
 
   tasks.append(new_task)
-  return jsonify({"status": "OK", "statusCode": 201, "task": new_task.to_dict()})
+  return jsonify({"status": "OK", "statusCode": 201, "task": new_task.to_dict()}), 201
 
 
 @app.route("/tasks", methods=["GET"])
@@ -41,13 +41,13 @@ def get_task_by_id(id):
 
   if task:
     return jsonify({
-      "tasks": task,
+      "task": task,
       "statusCode": 200,
       "status": "OK"
     })
 
   return jsonify({
-    "menssage": "Task não encontrada",
+    "message": "Task não encontrada",
     "status": "error",
     "statusCode": 404,
   }), 404
@@ -65,13 +65,13 @@ def update_task(id):
     task.update_task({"title": data["title"], "description": data["description"], "status": data.get("status", None)})
     new_task = task.to_dict()
     return jsonify({
-      "tasks": new_task,
+      "task": new_task,
       "statusCode": 20,
       "status": "OK"
-    })
+    }), 200
 
   return jsonify({
-    "menssage": "Task não encontrada",
+    "message": "Task não encontrada",
     "status": "error",
     "statusCode": 404,
   }), 404
@@ -87,13 +87,13 @@ def delete_task(id):
 
   if task:
     return jsonify({
-      "menssage": f"Task {task["title"]} removida com sucesso",
+      "message": f"Task {task["title"]} removida com sucesso",
       "statusCode": 200,
       "status": "OK"
     })
 
   return jsonify({
-    "menssage": "Task não encontrada",
+    "message": "Task não encontrada",
     "status": "error",
     "statusCode": 404,
   }), 404
